@@ -12,6 +12,8 @@ from streamlit.errors import StreamlitSecretNotFoundError
 st.set_page_config(page_title="Gempa USGS", layout="wide")
 st.html(Path(__file__).with_name("style.css"))
 
+MAGNITUDE_CATEGORIES = ["Minor", "Light", "Moderate", "Strong"]
+
 
 def icon_image(path, color, *, waveform=False):
     box = "0 0 460 140" if waveform else "0 0 24 24"
@@ -88,7 +90,7 @@ def date_bounds():
     return first.astimezone(timezone.utc).date(), last.astimezone(timezone.utc).date()
 
 @st.cache_data(ttl=300, max_entries=32)
-def load_data(first, last, min_mag, location):
+def load_data(first, last, min_mag, location, categories):
     params = {
         "min_mag": min_mag,
         "start": datetime.combine(first, time.min, timezone.utc),
@@ -97,6 +99,9 @@ def load_data(first, last, min_mag, location):
     filters = """FROM public.earthquakes_clean
                  WHERE event_time >= :start AND event_time < :stop
                    AND magnitude >= :min_mag"""
+    if categories:
+        filters += " AND magnitude_category = ANY(:categories)"
+        params["categories"] = categories
     if location:
         filters += " AND strpos(lower(place), lower(:location)) > 0"
         params["location"] = location
@@ -113,7 +118,7 @@ def load_data(first, last, min_mag, location):
             """)
             summaries.append(pd.read_sql(query, conn, params=params))
         events = pd.read_sql(text(f"""
-            SELECT event_time AT TIME ZONE 'UTC' AS event_time_utc, place, magnitude,
+            SELECT event_time AT TIME ZONE 'UTC' AS event_time_utc, place, magnitude, magnitude_category,
                    depth_km, latitude, longitude, event_type
             {filters} ORDER BY event_time DESC, id LIMIT 1000
         """), conn, params=params)
@@ -140,6 +145,10 @@ min_mag = st.sidebar.slider(
     "Magnitudo minimum", min_value=0.0, max_value=10.0, value=0.0, step=0.1,
     help="Tampilkan kejadian dengan magnitudo sama dengan atau di atas nilai ini."
 )
+categories = st.sidebar.multiselect(
+    "Kategori magnitudo", MAGNITUDE_CATEGORIES, placeholder="Semua kategori",
+    help="Pilih satu atau beberapa kategori. Kosongkan untuk menampilkan semua kategori."
+)
 location = st.sidebar.text_input(
     "Cari lokasi", placeholder="Contoh: Indonesia",
     help="Cari sebagian nama lokasi tanpa membedakan huruf besar dan kecil."
@@ -148,11 +157,11 @@ if len(selected) != 2:
     st.info("Lengkapi tanggal awal dan akhir di sidebar.")
     st.stop()
 first, last = selected
-audit, magnitudes, depths, events = read_data(load_data, first, last, min_mag, location)
+audit, magnitudes, depths, events = read_data(load_data, first, last, min_mag, location, categories)
 with header:
     overview(f"{first:%d/%m/%Y} – {last:%d/%m/%Y} &nbsp; UTC")
 if events.empty:
-    st.info("Tidak ada kejadian yang cocok. Coba perluas tanggal, turunkan batas magnitudo, atau kosongkan lokasi.")
+    st.info("Tidak ada kejadian yang cocok. Coba ubah rentang tanggal, magnitudo minimum, kategori, atau lokasi.")
     st.stop()
 total = magnitudes["total_events"].sum()
 average = (magnitudes["average_magnitude"] * magnitudes["total_events"]).sum() / total
@@ -170,7 +179,7 @@ depths = depths.dropna(subset=["depth_category"])
 
 charts = st.columns(2)
 for column, frame, key, title, order in [
-    (0, magnitudes, "magnitude_category", "Magnitudo", ["Minor", "Light", "Moderate", "Strong"]),
+    (0, magnitudes, "magnitude_category", "Magnitudo", MAGNITUDE_CATEGORIES),
     (1, depths, "depth_category", "Kedalaman", ["Shallow", "Intermediate", "Deep"])
 ]:
     with charts[column].container(key=key):
