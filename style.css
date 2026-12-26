@@ -1,0 +1,113 @@
+.stMainBlockContainer {
+    max-width: 1480px;
+    padding: 4rem clamp(1rem, 3vw, 3.5rem) 3rem;
+}
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid #dce5eb;
+}
+[data-testid="stSidebarUserContent"] { padding-top: 1rem; }
+[data-testid="stSidebar"] label p { font-weight: 600; }
+.filter-heading {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: .5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid #e3ebf1;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+.filter-heading img { width: 22px; height: 22px; }
+
+.overview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.6rem 2rem;
+    border-radius: 20px;
+    color: #fff;
+    background: linear-gradient(110deg, #102941 25%, #103e51 75%, #0b535b);
+}
+.overview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(#68e7d31a 1px, transparent 1px),
+                      linear-gradient(90deg, #68e7d31a 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(90deg, transparent 38%, black);
+}
+.overview .waveform {
+    position: absolute;
+    right: 0;
+    top: 10%;
+    width: 43%;
+    height: 80%;
+    z-index: -1;
+    filter: drop-shadow(0 0 6px #49e3cb66);
+}
+.source {
+    color: #76ead3;
+    font-weight: 700;
+    letter-spacing: .15em;
+    font-size: .75rem;
+}
+.overview h1 {
+    margin: 0;
+    padding: .35rem 0;
+    color: inherit;
+    font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+    letter-spacing: -.035em;
+}
+.period { color: #d2e4ed; font-size: .93rem; }
+
+.summary, .st-key-magnitude_category, .st-key-depth_category, .st-key-events {
+    background: white;
+    border: 1px solid #dfe8ee;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px #16344b06;
+}
+.summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    color: #51687a;
+    font-size: .92rem;
+    font-weight: 500;
+}
+.summary strong {
+    display: block;
+    font-size: 1.85rem;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+    color: #132f46;
+}
+.summary img {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    padding: 11px;
+    background: var(--tint);
+    border-radius: 14px;
+}
+.st-key-magnitude_category, .st-key-depth_category, .st-key-events {
+    padding: 1.2rem;
+}
+.stMain h3 { font-size: 1.18rem; padding: 0; }
+.stMain details { background: #fff; }
+@media (max-width: 1150px) {
+    .overview .waveform { width: 34%; }
+    .summary { gap: .65rem; padding: .9rem; font-size: .84rem; }
+    .summary img { width: 36px; height: 36px; padding: 7px; }
+}
+@media (max-width: 760px) {
+    .overview { padding: 1.25rem; }
+    .overview .waveform { opacity: .25; width: 50%; }
+    .summary { padding: .75rem 1rem; }
+    .summary div { display: flex; flex: 1; align-items: center; justify-content: space-between; }
+    .summary strong { font-size: 1.45rem; }
+    .st-key-magnitude_category, .st-key-depth_category, .st-key-events { padding: .9rem; }
+}
