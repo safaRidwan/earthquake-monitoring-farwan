@@ -1,6 +1,6 @@
 from pathlib import Path
 from urllib.parse import quote
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -12,6 +12,7 @@ from streamlit.errors import StreamlitSecretNotFoundError
 st.set_page_config(page_title="Gempa USGS", layout="wide")
 st.html(Path(__file__).with_name("style.css"))
 
+END_DATE_UTC = date(2027, 1, 1)
 MAGNITUDE_CATEGORIES = ["Minor", "Light", "Moderate", "Strong"]
 
 
@@ -84,7 +85,8 @@ def date_bounds():
         conn.execute(text("SET TRANSACTION READ ONLY"))
         first, last = conn.execute(text("""
             SELECT MIN(event_time), MAX(event_time) FROM public.earthquakes_clean
-        """)).one()
+            WHERE event_time < :stop
+        """), {"stop": datetime.combine(END_DATE_UTC + timedelta(days=1), time.min, timezone.utc)}).one()
     if first is None:
         return None, None
     return first.astimezone(timezone.utc).date(), last.astimezone(timezone.utc).date()
@@ -137,10 +139,12 @@ st.sidebar.html(f"""
     </div>
 """)
 selected = st.sidebar.date_input(
-    "Rentang tanggal (UTC)", value=(earliest, latest),
-    min_value=earliest, max_value=latest, format="DD/MM/YYYY",
+    "Rentang tanggal (UTC)", value=(earliest, END_DATE_UTC),
+    min_value=earliest, max_value=END_DATE_UTC, format="DD/MM/YYYY",
     help="Tanggal awal dan akhir ikut dihitung. Pilih tanggal yang sama dua kali untuk satu hari."
 )
+if latest < END_DATE_UTC:
+    st.sidebar.caption(f"Kejadian terakhir di database: {latest:%d/%m/%Y} UTC")
 min_mag = st.sidebar.slider(
     "Magnitudo minimum", min_value=0.0, max_value=10.0, value=0.0, step=0.1,
     help="Tampilkan kejadian dengan magnitudo sama dengan atau di atas nilai ini."
