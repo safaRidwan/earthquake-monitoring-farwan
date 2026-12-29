@@ -1,113 +1,44 @@
-.stMainBlockContainer {
-    max-width: 1480px;
-    padding: 4rem clamp(1rem, 3vw, 3.5rem) 3rem;
-}
-
-[data-testid="stSidebar"] {
-    border-right: 1px solid #dce5eb;
-}
-[data-testid="stSidebarUserContent"] { padding-top: 1rem; }
-[data-testid="stSidebar"] label p { font-weight: 600; }
-.filter-heading {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    margin-bottom: .5rem;
-    padding-bottom: 1.2rem;
-    border-bottom: 1px solid #e3ebf1;
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-.filter-heading img { width: 22px; height: 22px; }
-
-.overview {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 1.6rem 2rem;
-    border-radius: 20px;
-    color: #fff;
-    background: linear-gradient(110deg, #102941 25%, #103e51 75%, #0b535b);
-}
-.overview::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: linear-gradient(#68e7d31a 1px, transparent 1px),
-                      linear-gradient(90deg, #68e7d31a 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: linear-gradient(90deg, transparent 38%, black);
-}
-.overview .waveform {
-    position: absolute;
-    right: 0;
-    top: 10%;
-    width: 43%;
-    height: 80%;
-    z-index: -1;
-    filter: drop-shadow(0 0 6px #49e3cb66);
-}
-.source {
-    color: #76ead3;
-    font-weight: 700;
-    letter-spacing: .15em;
-    font-size: .75rem;
-}
-.overview h1 {
-    margin: 0;
-    padding: .35rem 0;
-    color: inherit;
-    font-size: clamp(1.6rem, 2.6vw, 2.5rem);
-    letter-spacing: -.035em;
-}
-.period { color: #d2e4ed; font-size: .93rem; }
-
-.summary, .st-key-magnitude_category, .st-key-depth_category, .st-key-events {
-    background: white;
-    border: 1px solid #dfe8ee;
-    border-radius: 16px;
-    box-shadow: 0 3px 10px #16344b06;
-}
-.summary {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.2rem;
-    color: #51687a;
-    font-size: .92rem;
-    font-weight: 500;
-}
-.summary strong {
-    display: block;
-    font-size: 1.85rem;
-    letter-spacing: -.035em;
-    line-height: 1.2;
-    color: #132f46;
-}
-.summary img {
-    flex: none;
-    width: 46px;
-    height: 46px;
-    padding: 11px;
-    background: var(--tint);
-    border-radius: 14px;
-}
-.st-key-magnitude_category, .st-key-depth_category, .st-key-events {
-    padding: 1.2rem;
-}
-.stMain h3 { font-size: 1.18rem; padding: 0; }
-.stMain details { background: #fff; }
-@media (max-width: 1150px) {
-    .overview .waveform { width: 34%; }
-    .summary { gap: .65rem; padding: .9rem; font-size: .84rem; }
-    .summary img { width: 36px; height: 36px; padding: 7px; }
-}
-@media (max-width: 760px) {
-    .overview { padding: 1.25rem; }
-    .overview .waveform { opacity: .25; width: 50%; }
-    .summary { padding: .75rem 1rem; }
-    .summary div { display: flex; flex: 1; align-items: center; justify-content: space-between; }
-    .summary strong { font-size: 1.45rem; }
-    .st-key-magnitude_category, .st-key-depth_category, .st-key-events { padding: .9rem; }
+/* Farwan • Streamlit 1.52+ */
+:root { --sea:#00796f; --ink:#102f47; --line:#dae6ec; }
+[data-testid="stAppViewContainer"], .stApp { background:#f3f7fa; color:var(--ink); }
+[data-testid="stHeader"] { background:transparent; }
+[data-testid="stMainBlockContainer"] { max-width:1500px; padding:3.8rem 3.4vw 4rem; }
+[data-testid="stSidebar"] { background:white; border-right:1px solid var(--line); color:var(--ink); }
+[data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 { color:var(--ink); letter-spacing:-.025em; }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { font-weight:600; font-size:.865rem; }
+[data-testid="stSidebar"] [data-baseweb="tag"] { background:#006f68; color:white; }
+.mast { position:relative; isolation:isolate; overflow:hidden; border-radius:20px;
+  padding:1.75rem 2rem; color:#cee9ec; background:linear-gradient(115deg,#102c47 8%,#10495b 64%,#006c68); }
+.mast::before { content:""; position:absolute; inset:0; z-index:-1;
+  background:repeating-radial-gradient(circle at 82% 53%,transparent 0 17px,#8ce4d828 18px 19px,transparent 20px 31px);
+  mask-image:linear-gradient(90deg,transparent 30%,black 90%); }
+.mast::after { content:""; position:absolute; left:82%; top:53%; transform:translate(-50%,-50%);
+  width:11px; height:11px; background:#abffde; box-shadow:0 0 23px #60fede; border-radius:50%; }
+.mast small { font-size:.71rem; letter-spacing:.18em; color:#8af0d6; font-weight:750; }
+.mast h1 { font-size:clamp(1.65rem,3vw,2.6rem); letter-spacing:-.045em; padding:.36rem 0; color:white; }
+.mast span { font-size:.9rem; }
+[data-testid="stMetric"], [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
+  background:white; border-radius:16px; border-color:var(--line); }
+[data-testid="stMetric"] { padding:1.05rem 1.25rem; border:1px solid var(--line);
+  box-shadow:0 4px 14px #17395206; }
+[data-testid="stMetricValue"] { color:var(--ink); font-weight:720; letter-spacing:-.045em; }
+[data-testid="stMetricLabel"] p { color:#486174; font-weight:550; }
+[data-testid="stColumn"]:first-child [data-testid="stMetricValue"] { color:var(--sea); }
+[data-testid="stMain"] h3 { font-size:1.15rem; letter-spacing:-.025em; color:var(--ink); }
+[data-testid="stCaptionContainer"] p { color:#536e80; line-height:1.5; }
+.st-key-navigation [role="radiogroup"] { gap:.45rem; display:flex; flex-wrap:wrap; }
+.st-key-navigation [role="radiogroup"] label { margin:0; padding:.6rem 1rem; border-radius:12px;
+  background:#e4edf2; color:#294960; cursor:pointer; }
+.st-key-navigation [role="radiogroup"] label:has(input:checked) { color:white; background:#006f68; }
+.st-key-navigation [role="radiogroup"] label:focus-within { outline:2px solid #e39830; }
+.st-key-navigation [role="radiogroup"] label > div:first-child { width:0; height:0; overflow:hidden; margin:0; }
+.st-key-navigation label p { font-weight:600; font-size:.88rem; color:inherit; }
+.stButton button, .stDownloadButton button { border-radius:10px; border:1px solid #b8d5d2; color:#006c63; background:white; }
+.stButton button:hover, .stDownloadButton button:hover { background:#e0f5f1; color:#00574f; border-color:var(--sea); }
+@media(max-width:760px){
+  [data-testid="stMainBlockContainer"] { padding:3.8rem 1rem 2rem; }
+  .mast { padding:1.2rem; }
+  .mast::after { display:none; }
+  [data-testid="stMetric"] { padding:.8rem 1rem; }
+  .st-key-navigation [role="radiogroup"] label { padding:.5rem .65rem; }
 }
